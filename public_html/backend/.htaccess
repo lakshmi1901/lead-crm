@@ -1,0 +1,27 @@
+# Lead CRM backend (PHP API)
+Options -Indexes
+DirectoryIndex index.php
+# Never serve hidden files (.env, .htaccess) or the private folders
+<FilesMatch "^\.">
+  Require all denied
+</FilesMatch>
+RedirectMatch 403 ^/(.*/)?api/(config|helpers|logs)/
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+</IfModule>
+# Pass the Authorization header to PHP on Apache/CGI
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+# Bigger uploads for screenshots and call recordings (only where PHP runs as an Apache module)
+<IfModule mod_php.c>
+  php_value upload_max_filesize 32M
+  php_value post_max_size 64M
+  php_value max_file_uploads 50
+</IfModule>
+<IfModule mod_php7.c>
+  php_value upload_max_filesize 32M
+  php_value post_max_size 64M
+  php_value max_file_uploads 50
+</IfModule>

@@ -1,0 +1,15 @@
+# Real DB credentials written by the installer / copied from .env.example
+public_html/backend/api/config/.env
+public_html/backend/api/config/config.php
+
+# Runtime data
+public_html/backend/uploads/ads/*
+public_html/backend/uploads/screens/*
+public_html/backend/uploads/recordings/*
+public_html/backend/api/logs/*
+!public_html/backend/uploads/*/.keep
+!public_html/backend/api/logs/.keep
+!public_html/backend/api/logs/.htaccess
+
+.DS_Store
+*.log
